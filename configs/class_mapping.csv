@@ -1,0 +1,21 @@
+source_id,source_label,target_id,target_label,status
+kan,BIODEGRADABLE,0,BIODEGRADABLE,local
+kan,CARDBOARD,1,CARDBOARD,local
+kan,GLASS,2,GLASS,local
+kan,METAL,3,METAL,local
+kan,PAPER,4,PAPER,local
+kan,PLASTIC,5,PLASTIC,local
+kan,ALL,,,exclude
+howa,plastic,5,PLASTIC,proposed
+howa,glass,2,GLASS,proposed
+howa,metal,3,METAL,proposed
+howa,carton,,,review
+verba,Cardboard,1,CARDBOARD,proposed
+verba,Paper,4,PAPER,proposed
+verba,Glass bottle,2,GLASS,proposed
+verba,Plastic bottle,5,PLASTIC,proposed
+verba,Aluminum can,3,METAL,proposed
+verba,Organic,,,review
+verba,Tetra pack,,,exclude
+verba,Electronics,,,exclude
+taco,*,,,review taxonomy before mapping

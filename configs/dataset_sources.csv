@@ -1,0 +1,5 @@
+source_id,title,owner,version,url,annotation_format,stated_terms,status,review_needed
+kan,Trash Detection Dataset,Pavel Kan,1,https://data.mendeley.com/datasets/z732f9pwxt/1,YOLO boxes and mixed local polygons,CC BY 4.0,local_private,Reconcile six local classes with seven listed and verify per-image provenance
+taco,Trash Annotations in Context,Pedro Proenca and Pedro Simoes,unfrozen,https://github.com/pedropro/TACO,COCO instance annotations,Check individual media and annotation terms,candidate,Pin revision and review license metadata before acquisition
+howa,HOusehold WAste,University of Alicante,1,https://www.iuii.ua.es/datasets/howa/index.html,Per-image JSON boxes and masks,Non-profit research or education with citation,candidate,Group views by physical object and verify carton mapping
+verba,YOLO Waste Detection,ProjectVerba,confirm export,https://universe.roboflow.com/projectverba/yolo-waste-detection,Object detection export to verify,CC BY 4.0,candidate,Inspect original sources and mapping for all 42 classes
