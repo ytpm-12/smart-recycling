@@ -7,3 +7,22 @@ results/*
 runs/
 *.pt
 .env
+
+# Local inputs, personal material and private experiments
+/configs/dataset.yaml
+/configs/dataset_clean.yaml
+/docs/01_Project_Definition_and_Scope.md
+/environment-lock.txt
+/handover_reference/
+.streamlit/secrets.toml
+.env.*
+*.onnx
+*.cache
+*.pem
+*.key
+*.zip
+*.rar
+*.7z
+*.docx
+*.pdf
+.pytest_cache/
