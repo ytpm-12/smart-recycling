@@ -1,0 +1,6 @@
+# Install in the existing project virtual environment; keep ML versions unchanged.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+
+# API integration tests
+httpx>=0.27,<1

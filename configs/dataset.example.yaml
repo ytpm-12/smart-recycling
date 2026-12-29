@@ -1,0 +1,9 @@
+# EXAMPLE ONLY. Replace root and names after auditing the real dataset.
+# Use an absolute path with forward slashes on Windows.
+path: C:/path/to/smart-recycling/datasets/waste
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: plastic bottle
+  1: metal can

@@ -1,0 +1,18 @@
+{
+  "BIODEGRADABLE": "Organic",
+  "CARDBOARD": "Recyclable",
+  "GLASS": "Recyclable",
+  "METAL": "Recyclable",
+  "PAPER": "Recyclable",
+  "PLASTIC": "Recyclable",
+  "plastic bottle": "Recyclable",
+  "glass bottle": "Recyclable",
+  "metal can": "Recyclable",
+  "aluminium can": "Recyclable",
+  "aluminum can": "Recyclable",
+  "battery": "Hazardous",
+  "banana peel": "Organic",
+  "fruit peel": "Organic",
+  "food waste": "Organic",
+  "used tissue": "Residual"
+}
