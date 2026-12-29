@@ -1,21 +1,11 @@
 """Dependency-free helpers for the local web interface."""
 from collections import Counter
-from pathlib import Path
+from src.models import CLASS_NAMES, available_models
 import csv
 import io
 
 DISPLAY_CATEGORIES = ("Recyclable", "Organic", "Hazardous", "Residual", "Uncertain")
-TRAINED_CLASSES = frozenset({"biodegradable", "cardboard", "glass", "metal", "paper", "plastic"})
-
-def available_models(root):
-    """Expose only fixed, trusted local checkpoint locations."""
-    root = Path(root)
-    candidates = {
-        "YOLOv8n — Baseline": root / "results/training/baseline/weights/best.pt",
-        "YOLOv8s — Comparator": root / "results/training/comparator/weights/best.pt",
-        "Selected deployment model": root / "models/best.pt",
-    }
-    return {name: p for name, p in candidates.items() if p.is_file()}
+TRAINED_CLASSES = frozenset(label.casefold() for label in CLASS_NAMES)
 
 def category_counts(rows):
     counts = Counter(r["category"] for r in rows)

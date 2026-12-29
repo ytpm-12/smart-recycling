@@ -1,15 +1,16 @@
 """Smart Recycling web prototype. Start with python -m streamlit run app.py."""
 import hashlib
 from pathlib import Path
-     
+
 import cv2
 import numpy as np
 import streamlit as st
 
-from src.classifier import WasteClassifier, normalize
+from src.classifier import WasteClassifier
+from src.models import validate_model
 from src.detector import WasteDetector
 from src.pipeline import process_frame
-from src.presentation import available_models, category_counts, export_csv, TRAINED_CLASSES
+from src.presentation import available_models, category_counts, export_csv
 from src.session_analytics import append_scan, export_history, scan_record, summarize, HISTORY_LIMIT
 
 ROOT = Path(__file__).resolve().parent
@@ -28,13 +29,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-@st.cache_resource(max_entries=2)
+@st.cache_resource(max_entries=1)
 def load_detector(weights, revision, device, low_threshold):
     detector = WasteDetector(weights, device=device, confidence=low_threshold)
-    names = detector.model.names
-    labels = names.values() if isinstance(names, dict) else names
-    if {normalize(str(label)) for label in labels} != TRAINED_CLASSES or len(labels) != 6:
-        raise ValueError("This checkpoint does not match the six-class waste dataset.")
+    validate_model(detector.model)
     return detector
 
 def decode_upload(raw):
@@ -69,13 +67,13 @@ def show_results(output, rows, ms, model_name):
          "Bounding box (pixels)": ", ".join(map(str, r["bbox"]))}
         for i, r in enumerate(rows, 1)
     ]
-    st.dataframe(table, hide_index=True, use_container_width=True)
+    st.dataframe(table, hide_index=True, width="stretch")
     st.caption("Confidence is a model score, not a verified probability or a guarantee of correct sorting.")
     c1, c2 = st.columns(2)
     ok, encoded = cv2.imencode(".png", output)
     if ok:
-        c1.download_button("Download annotated image", encoded.tobytes(), "waste_detection.png", "image/png", use_container_width=True)
-    c2.download_button("Download detection results (CSV)", export_csv(rows), "waste_detection.csv", "text/csv", use_container_width=True)
+        c1.download_button("Download annotated image", encoded.tobytes(), "waste_detection.png", "image/png", width="stretch")
+    c2.download_button("Download detection results (CSV)", export_csv(rows), "waste_detection.csv", "text/csv", width="stretch")
 
 with st.sidebar:
     st.title("♻️ Smart Recycling")
@@ -95,7 +93,7 @@ with st.sidebar:
         st.caption(f"Detection threshold: {low_threshold:.2f}")
         st.divider()
     st.caption("Local processing · No automatic image storage")
-    st.caption("Bachelor project · v0.3")
+    st.caption("Bachelor project · Streamlit")
 
 if page == "Session dashboard":
     st.title("Session dashboard")
@@ -128,11 +126,11 @@ if page == "Session dashboard":
                     "Device": r["device"], "Detections": r["detections"], "Needs review": r["categories"]["Uncertain"],
                     "Processing (ms)": r["processing_ms"], "Decision threshold": r["decision_threshold"]}
                    for r in reversed(records)]
-        st.dataframe(history, hide_index=True, use_container_width=True)
+        st.dataframe(history, hide_index=True, width="stretch")
         st.caption(f"Up to {HISTORY_LIMIT} scan summaries are retained in session memory. Repeated scans count separately; detections are not unique items or verified recycling outcomes.")
         a, b = st.columns(2)
-        a.download_button("Export session history (CSV)", export_history(records), "scan_history.csv", "text/csv", use_container_width=True)
-        if b.button("Clear session history", use_container_width=True):
+        a.download_button("Export session history (CSV)", export_history(records), "scan_history.csv", "text/csv", width="stretch")
+        if b.button("Clear session history", width="stretch"):
             st.session_state["scan_history"] = []
             st.rerun()
     st.stop()
@@ -165,8 +163,6 @@ if not models:
     st.stop()
 
 weights = models[selected]
-if selected.startswith("YOLOv8s"):
-    st.warning("Use the comparator only after its training has finished.")
 if device == "0":
     import torch
     if not torch.cuda.is_available():
@@ -216,7 +212,7 @@ else:
             st.subheader("Input")
             upload = (st.file_uploader("Choose a JPEG or PNG image", type=["jpg", "jpeg", "png"])
                       if mode == "Image upload" else st.camera_input("Take a photo"))
-            run = st.button("Analyze waste", type="primary", disabled=upload is None, use_container_width=True)
+            run = st.button("Analyze waste", type="primary", disabled=upload is None, width="stretch")
             if upload is None:
                 st.caption("Select a clear image with visible waste.")
     saved = None
@@ -232,7 +228,7 @@ else:
                 st.session_state.pop("analysis_result", None)
                 saved = None
             if mode == "Image upload":
-                left.image(frame, channels="BGR", caption="Original image", use_container_width=True)
+                left.image(frame, channels="BGR", caption="Original image", width="stretch")
             if run:
                 st.session_state.pop("analysis_result", None)
                 saved = None
@@ -251,7 +247,7 @@ else:
         with st.container(border=True):
             st.subheader("Detection preview")
             if saved:
-                st.image(saved["output"], channels="BGR", caption="Annotated detection", use_container_width=True)
+                st.image(saved["output"], channels="BGR", caption="Annotated detection", width="stretch")
             else:
                 st.info("Your annotated image will appear here after you select Analyze waste.")
     if saved:

@@ -2,6 +2,7 @@ import csv
 import io
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from src.classifier import WasteClassifier
 from src.presentation import available_models, category_counts, export_csv, TRAINED_CLASSES
@@ -25,7 +26,8 @@ class PresentationTests(unittest.TestCase):
             p = Path(tmp) / "results/training/baseline/weights/best.pt"
             p.parent.mkdir(parents=True)
             p.touch()
-            self.assertEqual(available_models(tmp), {"YOLOv8n — Baseline": p})
+            with patch("src.models._inspect", return_value="verified"):
+                self.assertEqual(available_models(tmp), {"YOLOv8n — Baseline": p})
 
     def test_summary_and_export(self):
         rows = [{"class_id": 5, "label": "PLASTIC", "confidence": .85,

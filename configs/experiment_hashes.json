@@ -1,0 +1,18 @@
+{
+  "E01": {
+    "weights": "5a77df2fdeec49ccdd81558ee58df73e0fdc84f0491ebd077988c66251ad04ad",
+    "validation": "088a28c8f875af69f17268b3ce60604eaf35867201d611b9b3a608e2662e995d",
+    "test": "4aabddc35521ec125991426d62a9b6fdc8c62d512204c9910b60bdd16998671a",
+    "latency": "82fe6940800222095966ea98c5bc68b6dee52b05c1e381e4f5c8b10a77cfcbf2"
+  },
+  "E02": {
+    "weights": "6d90e6c8b4e601f38862776ca284be3eed9cdbd5f40485099fa8bf0c69e18e5a",
+    "validation": "d2819abe885ec5b777c295f0c77231a69a8089f33c29970e6bc1e2cf75f34b12",
+    "test": "05f466b7e7fa4bd7c37b9a784f76e52749e0385ef89bf0539002ea89be8ecae8",
+    "latency": "7ca74303be0f71220adc1354a28edb110dfba6bbf7faf4c698c6186dc77de46d"
+  },
+  "E03": {
+    "weights": "5b57db95eef17d9c2334c5ed51c9733beeb5d91900177c869eaf189ba84c7343",
+    "validation": "ba071051f78073dbdd541e154830fc80683c743d42a1708673bf5e3c30bdd8b9"
+  }
+}
